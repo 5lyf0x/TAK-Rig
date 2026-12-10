@@ -4,9 +4,117 @@
 
 It combines offline navigation with convoy awareness, local communications, shared trip data, recent satellite imagery, and tools designed for larger vehicle-mounted Android displays, approx 8"-11".
 
-This repository contains compiled TAK Rig releases and release information only.
+This repository contains compiled TAK Rig APKs, release information, and user documentation.
 
 > **The TAK Rig application source code is not published in this repository.**
+
+**Current downloadable build: v0.19.5 (versionCode 311)**
+
+[**Download TAK Rig v0.19.5 Release APK**](https://github.com/5lyf0x/TAK-Rig/blob/main/TAK%20Rig%20v0.19.5_rel.apk) — open the file and select Download. This APK is distributed directly from the repository, separately from GitHub Releases.
+
+---
+
+## What's New in v0.19.5
+
+This build includes major additions developed across the v0.19.4 and v0.19.5 series since the v0.19.3 documentation baseline.
+
+### Token Mesh v6 — Off-Grid Data Synchronization
+
+TAK Rig incorporates the updated Token Mesh protocol for decentralized exchange with compatible TAK Rig, TAK Map, and XTAK peers.
+
+- Join multiple independent Meshes without a central TAK Server or internet connection.
+- Manage invitations, individual memberships, synchronization, and publication to selected Meshes.
+- Exchange supported points, routes, shapes, files, and Position Location Information (PLI).
+- Receive peer locations without automatically transmitting your own. Outbound location sharing requires consent for each Mesh.
+- Inspect synchronized objects using the dedicated Objects panel with ALL, POINTS, SHAPES, and FILES filters.
+- Browse a searchable synchronization journal and available object revision details.
+- Negotiate paginated inventories and supported file payloads up to 512 MiB.
+- Browse file metadata without automatically downloading all payloads; request files independently, monitor progress, cancel or retry transfers, and export verified files.
+- Choose local, Mesh, or combined deletion scopes, subject to retained journal references and storage-provider permissions.
+- Improved reconnect handling and concurrent peer session coordination.
+
+Token Mesh requires reachable compatible peers. Large transfers depend on storage, link quality, and peer capabilities. Older Mesh versions may require new enrollment; existing legacy history is not automatically migrated.
+
+### Token Mesh Chat
+
+The native Chat panel now focuses on Token Mesh messaging rather than conventional TAK Server GeoChat.
+
+- Group and private one-to-one conversations.
+- Vehicle-friendly conversation directory with All Members, individual contacts, message previews, timestamps, unread counts, and distinct group/private icons.
+- Larger touch targets and retained conversation scroll position while navigating.
+- Pending, Sent, Delivered, Read, and Failed message states, with automatic read acknowledgments for visible messages.
+- Encrypted private messaging and signed message records.
+- Eight-character contact verification codes, full-fingerprint QR display, and QR image import with explicit confirmation.
+- Contact trust management, including forget, block, and unblock controls.
+- Encrypted local storage for drafts and queued messages, with recovery across restarts.
+- Local-only Clear History and bounded conversation history loading.
+- Thirty-day group and private message synchronization eligibility, subject to membership boundaries.
+
+Chat synchronization eligibility is distinct from local history. The separate XTAK 2 GiB Chat attachment profile is not supported. QR import, encrypted draft recovery, receipt latency, and full cross-app encrypted interoperability remain subject to field validation.
+
+### External Maps — USB, SD and Local Storage
+
+Use prepared raster maps directly from accessible external storage without copying an entire map library into TAK Rig's internal storage.
+
+- Open **Basemap → External Maps → Select Device / Folder**.
+- Select a compatible XTAK map export on USB storage, SD storage, or an accessible local folder.
+- Discover compatible MBTiles through package manifests and verify their checksums and SQLite structure.
+- Read verified map tiles directly from the selected storage.
+- Rescan when maps change or storage reconnects.
+- Forget registered locations without deleting the original files.
+
+Compatible exports can be prepared with the [XTAK Offline Map Downloader](https://github.com/5lyf0x/XTAK-Map-Downloader). External storage access depends on Android permissions and connected hardware. Missing maps do not silently fall back to online imagery.
+
+### XTAK VEIL Integration
+
+A dedicated XTAK VEIL source supports compatible receiver observations and node management.
+
+- Discover local nodes or connect using a manually entered address.
+- Receive compatible unicast and multicast CoT observations from multiple nodes.
+- Display supported ADS-B and APRS objects with matching map symbols and available source metadata.
+- Inspect node health, supported band assignments, services, messages, objects, and spectrum status.
+- Authenticate to individual nodes for supported management actions independently of live map reception.
+- Search and browse cached messages.
+- Recognize compatible read-only FIS-B Weather Meshes and prevent outbound object, file, and position publication to them.
+
+Available functions depend on VEIL firmware, receiver configuration, and radio reception. Not all VEIL controls or decoded products are implemented.
+
+### FLOCK — Camera Infrastructure Overlay
+
+FLOCK adds a map source for publicly mapped camera infrastructure using OpenStreetMap and Overpass, with category filters, reported camera metadata, map-center and vehicle-position modes, and saved offline regions. It reflects available public records, not a complete or real-time camera inventory, and does not access live camera feeds.
+
+### Voice Communications and Bluetooth Accessories
+
+- Restored XTAK Voice Mesh v3 channel compatibility, including authenticated invitation QR sharing and import.
+- Explicit microphone and speaker selection, connected-device names, and automatic routing fallback.
+- BTECH BS-50 Bluetooth handset support, including physical push-to-talk on compatible Android devices, release safeguards, and diagnostic export.
+- Configurable supported BS-50 single- and double-press actions where the required events are delivered by Android.
+- Existing Mumble and compatible voice options retained.
+
+Bluetooth audio routing and accessory events depend on hardware and Android firmware. Verify the actual microphone route and button behavior before relying on them.
+
+### MOSHOU Bluetooth Keypad and DriveDeck Integration
+
+- Configurable 4×3 Bluetooth macro keypad button and layer assignments, including two rotary encoders.
+- Dedicated graphical Keypad settings interface.
+- Map zoom, brightness, Red Mode, map-source and toolkit controls.
+- Recenter, Follow Me, free-map 3D terrain, and elevation heatmap actions.
+- Compatible DriveDeck volume and media actions, including supported Joying-native volume routing.
+- Larger DriveDeck media controls for vehicle displays.
+
+Some keypad layers require matching device programming; available actions depend on connected accessories and companion software.
+
+### Settings, Map Display and Interface
+
+- Redesigned responsive Settings with consistent cards, dropdown alignment, and landscape scrolling.
+- GENERAL, MAPS, DATA, TRANSFER, VEHICLE, TAK, and VOICE settings, with compatible accessory-specific controls.
+- Quick basemap selection from the map's basemap label.
+- Configurable EUD icon size from 50% to 150% for the shared 2D renderer, without changing callsign text or hit targets.
+- Updated remote EUD artwork shared with the VEIL ecosystem.
+- Refined object inventory, publication, and deletion dialogs.
+- Improved native ellipse interoperability and supported geometry exchange with compatible XTAK clients.
+
+Independent 3D icon scaling, full geometry interoperability, and application-wide dialog coverage remain under development.
 
 ---
 
@@ -54,7 +162,7 @@ That means one prepared vehicle can help get the rest of the group ready without
 
 ### Built-In Messaging & Voice
 
-TAK Rig includes messaging and developing voice features for group travel.
+TAK Rig includes Token Mesh group and private messaging, XTAK Voice Mesh channels, and supported Mumble voice communications for group travel.
 
 The goal is to keep navigation, location sharing, and communication together in one system instead of jumping between several different apps.
 
@@ -240,8 +348,9 @@ Field testing helps improve areas such as:
 
 ## Planned Future Development
 
-- XTAK VEIL node compatibility
-- Bluetooth handset speaker/microphone compatibility
+- Further XTAK VEIL integration and receiver-product compatibility
+- Expanded Bluetooth accessory and audio-routing compatibility
+- Cross-app Token Mesh v6 interoperability, attachment support, and improved history/retention management
 
 ---
 
@@ -253,19 +362,25 @@ Current builds are functional and used in field testing, but features, interface
 
 TAK Rig should currently be considered evolving enthusiast software rather than a finished commercial navigation product.
 
+The v0.19.5 build incorporates substantial new source-level functionality and focused automated checks, but complete Android-device, encrypted peer interoperability, external-storage, and vehicle regression testing remains ongoing. No guaranteed radio range, file throughput, weather availability, or safety-critical reliability is implied.
+
 ---
 
 ## User Guide
 
-The current guide covers the main TAK Rig workflows, including offline preparation, maps and sources, navigation, route recording, 3D terrain, convoy features, Data Sync, Missions, dataset transfer, satellite imagery, communications, hardware/network options, and settings backup.
+The existing v0.19.3 guide covers the main TAK Rig workflows, including offline preparation, maps and sources, navigation, route recording, 3D terrain, convoy features, Data Sync, Missions, dataset transfer, satellite imagery, communications, hardware/network options, and settings backup.
 
 [**Download the TAK Rig v0.19.3 User Guide (PDF)**](./TAK-Rig-v0.19.3-User-Guide.pdf)
+
+The guide predates the v0.19.4 and v0.19.5 additions; use the feature overview above for newer workflows.
 
 ---
 
 ## Releases
 
-Compiled APK files are available through the **GitHub Releases** section of this repository.
+The latest v0.19.5 APK is available directly from the main repository file listing. Previous published APKs remain available through the **GitHub Releases** section.
+
+[**TAK Rig v0.19.5_rel.apk**](https://github.com/5lyf0x/TAK-Rig/blob/main/TAK%20Rig%20v0.19.5_rel.apk) — Android versionCode 311. Select Download on the file page. This is a repository file, not a new GitHub Release.
 
 A release may include:
 
@@ -280,11 +395,11 @@ The APK is the primary download.
 
 ## Installation
 
-Download the latest APK from the **Releases** section and install it on a compatible Android tablet or vehicle-mounted Android system.
+Download the [latest v0.19.5 APK](https://github.com/5lyf0x/TAK-Rig/blob/main/TAK%20Rig%20v0.19.5_rel.apk) and install it on a compatible Android tablet or vehicle-mounted Android system.
 
 When updating TAK Rig, install the newer APK over the existing version.
 
-Normal updates are intended to preserve your settings and application data.
+Normal updates are intended to preserve your settings and application data when the APK uses the same signing identity as the installed app. Back up important settings and data before upgrading. Do not uninstall an existing installation merely to bypass a signing mismatch.
 
 ---
 
@@ -295,10 +410,10 @@ Release APKs may include a SHA-256 checksum.
 On Windows:
 
 ```powershell
-Get-FileHash ".\TAK Rig v0.19.3.apk" -Algorithm SHA256
+Get-FileHash ".\TAK Rig v0.19.5_rel.apk" -Algorithm SHA256
 ```
 
-Compare the result with the SHA-256 value published with the release.
+Compare the result with a trusted published checksum when one is available. A source archive checksum is not a compiled APK checksum.
 
 ---
 
